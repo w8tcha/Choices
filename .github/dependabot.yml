@@ -5,6 +5,13 @@ updates:
   schedule:
     interval: "weekly"
   open-pull-requests-limit: 10
+  ignore:
+    # vite (via vitest) only supports sass 1.x
+    - dependency-name: "sass"
+      update-types: ["version-update:semver-major"]
+    # rollup 5 builds broken bundles (missing babel helpers)
+    - dependency-name: "rollup"
+      update-types: ["version-update:semver-major"]
 - package-ecosystem: "github-actions"
   directory: "/"
   schedule:
